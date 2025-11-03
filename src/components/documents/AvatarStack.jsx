@@ -4,6 +4,8 @@ import React from 'react';
  * Creates a "stack" of circular avatars for shared users.
  */
 const AvatarStack = ({ users }) => {
+
+  console.log("iuser in avatarstack :", users)
   if (!users || users.length === 0) {
     return null; // Don't render anything if not shared
   }

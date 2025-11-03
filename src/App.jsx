@@ -4,6 +4,7 @@ import LoginForm from './components/auth/LoginForm';
 import RegisterForm from './components/auth/RegisterForm';
 import Dashboard from './pages/Dashboard';
 import DocumentEditor from './pages/DocumentEditor'; 
+import SharedWithMePage from './pages/SharedWithMePage'; 
 
 // Protected Route Component
 const ProtectedRoute = ({ children }) => {
@@ -48,7 +49,17 @@ function App() {
             } 
           />
           
-          {/* --- Document editot --- */}
+          {/* Shared With Me Route */}
+          <Route 
+            path="/shared-with-me" 
+            element={
+              <ProtectedRoute>
+                <SharedWithMePage />
+              </ProtectedRoute>
+            } 
+          />
+          
+          {/* Document Editor Route */}
           <Route 
             path="/documents/:documentId"
             element={

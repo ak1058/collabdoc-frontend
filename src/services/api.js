@@ -48,6 +48,7 @@ export const documentsAPI = {
   update: (id, documentData) => api.put(`/documents/${id}`, documentData),
   delete: (id) => api.delete(`/documents/${id}`),
   share: (id, shareData) => api.post(`/documents/${id}/share`, shareData),
+  getSharedWithMe: () => api.get('/documents/shared-with-me'),
 };
 
 export default api;

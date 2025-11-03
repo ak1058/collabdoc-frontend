@@ -1,14 +1,21 @@
 import { useState } from 'react';
+import { Link, useLocation } from 'react-router-dom'; // Add useLocation
 import { useAuth } from '../../hooks/useAuth';
 import { getInitials } from '../../utils/greeting';
 
 const Header = () => {
   const { logout, user } = useAuth();
   const [showMenu, setShowMenu] = useState(false);
+  const location = useLocation(); // Get current location
 
   const handleLogout = () => {
     logout();
     setShowMenu(false);
+  };
+
+  // Helper function to determine if a nav item is active
+  const isActive = (path) => {
+    return location.pathname === path;
   };
 
   return (
@@ -16,7 +23,7 @@ const Header = () => {
       <div className="flex items-center justify-between">
         <div className="flex items-center space-x-8">
           {/* Logo */}
-          <div className="flex items-center space-x-3">
+          <Link to="/dashboard" className="flex items-center space-x-3">
             <div className="w-8 h-8 bg-blue-600 rounded-lg flex items-center justify-center">
               <svg className="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
@@ -25,16 +32,30 @@ const Header = () => {
             <h1 className="text-xl font-bold text-gray-900">
               Collab<span className="text-blue-600">Doc</span>
             </h1>
-          </div>
+          </Link>
 
           {/* Navigation */}
           <nav className="hidden md:flex items-center space-x-6">
-            <button className="text-gray-700 hover:text-blue-600 font-medium transition-colors">
+            <Link 
+              to="/dashboard" 
+              className={`font-medium transition-colors ${
+                isActive('/dashboard') 
+                  ? 'text-blue-600' 
+                  : 'text-gray-500 hover:text-blue-600'
+              }`}
+            >
               Documents
-            </button>
-            <button className="text-gray-500 hover:text-blue-600 font-medium transition-colors">
+            </Link>
+            <Link 
+              to="/shared-with-me" 
+              className={`font-medium transition-colors ${
+                isActive('/shared-with-me') 
+                  ? 'text-blue-600' 
+                  : 'text-gray-500 hover:text-blue-600'
+              }`}
+            >
               Shared with me
-            </button>
+            </Link>
             <button className="text-gray-500 hover:text-blue-600 font-medium transition-colors">
               Recent
             </button>
