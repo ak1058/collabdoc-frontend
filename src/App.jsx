@@ -2,6 +2,8 @@ import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-d
 import { isAuthenticated } from './utils/cookies';
 import LoginForm from './components/auth/LoginForm';
 import RegisterForm from './components/auth/RegisterForm';
+import Dashboard from './pages/Dashboard';
+import DocumentEditor from './pages/DocumentEditor'; 
 
 // Protected Route Component
 const ProtectedRoute = ({ children }) => {
@@ -41,25 +43,28 @@ function App() {
             path="/dashboard" 
             element={
               <ProtectedRoute>
-                <div className="min-h-screen bg-gray-100 flex items-center justify-center">
-                  <div className="bg-white p-8 rounded-lg shadow-md">
-                    <h1 className="text-2xl font-bold text-gray-900 mb-4">
-                      Welcome to Dashboard!
-                    </h1>
-                    <p className="text-gray-600">
-                      This is a protected route. You're successfully authenticated!
-                    </p>
-                  </div>
-                </div>
+                <Dashboard />
               </ProtectedRoute>
             } 
           />
+          
+          {/* --- Document editot --- */}
+          <Route 
+            path="/documents/:documentId"
+            element={
+              <ProtectedRoute>
+                <DocumentEditor />
+              </ProtectedRoute>
+            }
+          />
+          {/* --------------------------- */}
+
 
           {/* Default Route */}
-          <Route path="/" element={<Navigate to="/login" />} />
+          <Route path="/" element={<Navigate to="/dashboard" />} />
           
           {/* 404 Route */}
-          <Route path="*" element={<Navigate to="/login" />} />
+          <Route path="*" element={<Navigate to="/dashboard" />} />
         </Routes>
       </div>
     </Router>

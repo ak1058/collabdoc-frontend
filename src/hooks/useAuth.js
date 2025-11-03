@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { authAPI } from '../services/api';
-import { setAuthCookie, removeAuthCookie, isAuthenticated } from '../utils/cookies';
+import { setAuthData, removeAuthData, isAuthenticated, getUserData } from '../utils/cookies';
 
 export const useAuth = () => {
   const [loading, setLoading] = useState(false);
@@ -28,9 +28,9 @@ export const useAuth = () => {
     
     try {
       const response = await authAPI.login(credentials);
-      const { accessToken, tokenType } = response.data;
+      const { accessToken, tokenType, username, email } = response.data;
       
-      setAuthCookie(accessToken, tokenType);
+      setAuthData({ accessToken, tokenType, username, email });
       return true;
     } catch (err) {
       const message = err.response?.data?.message || 'Login failed. Please check your credentials.';
@@ -42,7 +42,7 @@ export const useAuth = () => {
   };
 
   const logout = () => {
-    removeAuthCookie();
+    removeAuthData();
     window.location.href = '/login';
   };
 
@@ -53,6 +53,7 @@ export const useAuth = () => {
     loading,
     error,
     setError,
-    isAuthenticated: isAuthenticated()
+    isAuthenticated: isAuthenticated(),
+    user: getUserData()
   };
 };
